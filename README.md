@@ -8,3 +8,5 @@ Abra o **PowerShell como Administrador** e execute:
 
 ```powershell
 irm [https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/main/scripts/m365-odt-helper.ps1](https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/main/scripts/m365-odt-helper.ps1) | iex
+
+*Dica:* se ao colar no editor do GitHub ele ainda tentar converter a URL em link `[...](...)`, use **`Ctrl + Shift + V`** para colar como texto puro, ou apague manualmente os colchetes `[` `]` e a segunda URL entre parênteses `(...)` antes de fazer o commit.
