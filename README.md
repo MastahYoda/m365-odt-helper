@@ -8,3 +8,4 @@ Abra o **PowerShell como Administrador** e execute:
 
 ```powershell
 irm [https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/main/scripts/m365-odt-helper.ps1](https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/main/scripts/m365-odt-helper.ps1) | iex
+```
