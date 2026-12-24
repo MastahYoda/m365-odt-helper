@@ -1,0 +1,10 @@
+# Classifica o repositorio como PowerShell no GitHub (landing page nao distorce o grafico)
+index.html linguist-detectable=false
+
+# Quebras de linha consistentes
+* text=auto
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.md text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
