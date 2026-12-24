@@ -133,7 +133,7 @@
                 <!-- Badge -->
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs sm:text-sm font-medium mb-7">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>v2.0.0 &bull; Enterprise Edition &bull; PowerShell</span>
+                    <span>v2.1.0 &bull; Enterprise Edition &bull; PowerShell &amp; Batch</span>
                 </div>
 
                 <!-- Main Headline -->
@@ -159,13 +159,13 @@
 
                         <!-- Seletor de Versão -->
                         <div class="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-medium">
-                            <button id="toggle-main" onclick="switchHeroBranch('main')"
+                            <button id="toggle-v2" onclick="switchHeroBranch('v2.1.0')"
                                     class="px-3 py-1 rounded-md bg-[#0078D4] text-white transition-all">
-                                main (Mais recente)
+                                v2.1.0 (Recomendada)
                             </button>
-                            <button id="toggle-v2" onclick="switchHeroBranch('v2.0.0')"
+                            <button id="toggle-main" onclick="switchHeroBranch('main')"
                                     class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">
-                                v2.0.0 (Fixa)
+                                main (Mais recente)
                             </button>
                         </div>
                     </div>
@@ -174,7 +174,7 @@
                     <div class="p-4 sm:p-5 bg-[#0b1120] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                         <div class="overflow-x-auto pb-1 sm:pb-0">
                             <code id="hero-command" class="font-mono text-xs sm:text-sm text-sky-300 whitespace-nowrap block">
-                                <span class="text-slate-500 select-none">PS C:\&gt; </span><span id="hero-cmd-text">irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/main/scripts/m365-odt-helper.ps1 | iex</span>
+                                <span class="text-slate-500 select-none">PS C:\&gt; </span><span id="hero-cmd-text">irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/v2.1.0/scripts/m365-odt-helper.ps1 | iex</span>
                             </code>
                         </div>
                         <button onclick="copyHeroCommand()" id="hero-copy-btn"
@@ -234,9 +234,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-white mb-2">Download Dinâmico da ODT</h3>
+                    <h3 class="text-lg font-semibold text-white mb-2">Download Dinâmico &amp; Authenticode</h3>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        A função <code class="font-mono text-xs text-sky-300">Ensure-ODT</code> busca a build mais recente do <code class="font-mono text-xs text-slate-300">officedeploymenttool_*.exe</code> na página oficial da Microsoft (ID 49117), com fallback para URL fixa e <code class="font-mono text-xs text-slate-300">winget</code> (evitando o erro <code class="font-mono text-xs text-amber-300">0x8a15000f</code>).
+                        A função <code class="font-mono text-xs text-sky-300">Initialize-Odt</code> baixa a build mais recente do ODT (ID 49117), com fallback para <code class="font-mono text-xs text-slate-300">winget</code> e URL fixa, validando a assinatura <strong>Microsoft Corporation</strong> antes de executar.
                     </p>
                 </div>
 
@@ -249,7 +249,7 @@
                     </div>
                     <h3 class="text-lg font-semibold text-white mb-2">Backup Preventivo do Outlook</h3>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        Antes da limpeza profunda, <code class="font-mono text-xs text-emerald-300">Backup-OutlookData</code> salva assinaturas (<code class="font-mono text-xs text-slate-300">%APPDATA%\Microsoft\Signatures</code>) e arquivos <code class="font-mono text-xs text-slate-300">.PST</code> em <code class="font-mono text-xs text-slate-300">C:\ODT\Backup_Outlook_&lt;timestamp&gt;</code>.
+                        <code class="font-mono text-xs text-emerald-300">Backup-OutlookData</code> identifica o perfil do usuário alvo (inclusive em modo <code class="font-mono text-xs text-slate-300">SYSTEM</code>), checa espaço livre e salva assinaturas e <code class="font-mono text-xs text-slate-300">.PST</code> em <code class="font-mono text-xs text-slate-300">%ProgramData%\M365-ODT-Helper</code>.
                     </p>
                 </div>
 
@@ -299,9 +299,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-white mb-2">Modo Silencioso & CLI</h3>
+                    <h3 class="text-lg font-semibold text-white mb-2">Modo Silencioso, Log &amp; Exit Codes</h3>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        Suporte completo a parâmetros CLI para distribuição via <strong>Intune</strong>, <strong>GPO</strong> e <strong>RMM</strong>. Com <code class="font-mono text-xs text-cyan-300">-Silent</code>, usa <code class="font-mono text-xs text-slate-300">Display Level="None"</code> e encerra sem <code class="font-mono text-xs text-slate-300">Read-Host</code>.
+                        Parâmetros CLI completos para <strong>Intune</strong>, <strong>GPO</strong> e <strong>RMM</strong>, wrapper <code class="font-mono text-xs text-slate-300">.bat</code>, <code class="font-mono text-xs text-cyan-300">-WhatIf</code>, log persistente e retorno real de exit codes (incluindo <code class="font-mono text-xs text-emerald-300">3010</code> para reboot).
                     </p>
                 </div>
             </div>
@@ -352,6 +352,7 @@
                                         class="w-full rounded-xl bg-slate-900 border border-slate-700 text-slate-100 px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
                                     <option value="pt-br">Português - Brasil (pt-br)</option>
                                     <option value="en-us">Inglês - EUA (en-us)</option>
+                                    <option value="es-es">Espanhol - Espanha (es-es)</option>
                                 </select>
                             </div>
 
@@ -363,6 +364,17 @@
                                     <option value="Current">Current (Padrão)</option>
                                     <option value="MonthlyEnterprise">MonthlyEnterprise</option>
                                     <option value="SemiAnnual">SemiAnnual</option>
+                                    <option value="CurrentPreview">CurrentPreview</option>
+                                </select>
+                            </div>
+
+                            <!-- Arquitetura -->
+                            <div id="arch-wrapper">
+                                <label for="cli-arch" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Arquitetura (-Architecture)</label>
+                                <select id="cli-arch" onchange="updateCliCommand()"
+                                        class="w-full rounded-xl bg-slate-900 border border-slate-700 text-slate-100 px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
+                                    <option value="64">64 bits (Recomendado)</option>
+                                    <option value="32">32 bits (Legado)</option>
                                 </select>
                             </div>
                         </div>
@@ -387,6 +399,18 @@
                                     <input type="checkbox" value="Lync" class="exclude-app w-4 h-4 rounded accent-[#0078D4]" onchange="updateCliCommand()" checked>
                                     <span class="text-sm text-slate-200">Lync</span>
                                 </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-600 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="OneNote" class="exclude-app w-4 h-4 rounded accent-[#0078D4]" onchange="updateCliCommand()">
+                                    <span class="text-sm text-slate-200">OneNote</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-600 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Outlook" class="exclude-app w-4 h-4 rounded accent-[#0078D4]" onchange="updateCliCommand()">
+                                    <span class="text-sm text-slate-200">Outlook</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-600 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Teams" class="exclude-app w-4 h-4 rounded accent-[#0078D4]" onchange="updateCliCommand()">
+                                    <span class="text-sm text-slate-200">Teams</span>
+                                </label>
                             </div>
                         </div>
 
@@ -409,6 +433,10 @@
                                 <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-600 cursor-pointer transition-colors">
                                     <input type="checkbox" id="cli-silent" class="w-4 h-4 rounded accent-[#0078D4]" onchange="updateCliCommand()" checked>
                                     <span class="text-sm text-slate-200">Modo Silencioso <code class="font-mono text-xs text-emerald-400">(-Silent)</code></span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-600 cursor-pointer transition-colors">
+                                    <input type="checkbox" id="cli-whatif" class="w-4 h-4 rounded accent-[#0078D4]" onchange="updateCliCommand()">
+                                    <span class="text-sm text-slate-200">Simular Execução <code class="font-mono text-xs text-violet-400">(-WhatIf)</code></span>
                                 </label>
                             </div>
                         </div>
@@ -475,21 +503,27 @@
                             </tr>
                             <tr class="hover:bg-slate-800/30 transition-colors">
                                 <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-Language</td>
-                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">pt-br, en-us</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">pt-br, en-us, es-es</td>
                                 <td class="py-3.5 px-5 font-mono text-xs text-emerald-400">pt-br</td>
-                                <td class="py-3.5 px-5 text-slate-300">Idioma de instalação do Microsoft 365 (64 bits).</td>
+                                <td class="py-3.5 px-5 text-slate-300">Idioma de instalação do Microsoft 365.</td>
                             </tr>
                             <tr class="hover:bg-slate-800/30 transition-colors">
                                 <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-Channel</td>
-                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">Current, MonthlyEnterprise, SemiAnnual</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">Current, MonthlyEnterprise, SemiAnnual, CurrentPreview</td>
                                 <td class="py-3.5 px-5 font-mono text-xs text-emerald-400">Current</td>
                                 <td class="py-3.5 px-5 text-slate-300">Canal de atualização do Microsoft 365 Apps.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-Architecture</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">64, 32</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-emerald-400">64</td>
+                                <td class="py-3.5 px-5 text-slate-300">Arquitetura do Office (64 bits recomendado).</td>
                             </tr>
                             <tr class="hover:bg-slate-800/30 transition-colors">
                                 <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-ExcludeApps</td>
                                 <td class="py-3.5 px-5 font-mono text-xs text-slate-300">string[]</td>
                                 <td class="py-3.5 px-5 font-mono text-xs text-slate-500">@()</td>
-                                <td class="py-3.5 px-5 text-slate-300">Apps a excluir (<code class="font-mono text-xs text-slate-400">Access</code>, <code class="font-mono text-xs text-slate-400">Publisher</code>, <code class="font-mono text-xs text-slate-400">Groove</code>, <code class="font-mono text-xs text-slate-400">Lync</code>).</td>
+                                <td class="py-3.5 px-5 text-slate-300">Apps permitidos: <code class="font-mono text-xs text-slate-400">Access</code>, <code class="font-mono text-xs text-slate-400">Publisher</code>, <code class="font-mono text-xs text-slate-400">Groove</code>, <code class="font-mono text-xs text-slate-400">Lync</code>, <code class="font-mono text-xs text-slate-400">OneNote</code>, <code class="font-mono text-xs text-slate-400">Outlook</code>, <code class="font-mono text-xs text-slate-400">Teams</code>.</td>
                             </tr>
                             <tr class="hover:bg-slate-800/30 transition-colors">
                                 <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-AddVisio</td>
@@ -515,6 +549,30 @@
                                 <td class="py-3.5 px-5 font-mono text-xs text-slate-500">false</td>
                                 <td class="py-3.5 px-5 text-slate-300">Usa <code class="font-mono text-xs text-slate-400">Display Level="None"</code> e encerra automaticamente sem <code class="font-mono text-xs text-slate-400">Read-Host</code>.</td>
                             </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-OdtDir</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">string</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-emerald-400">ProgramData\M365-ODT-Helper</td>
+                                <td class="py-3.5 px-5 text-slate-300">Diretório protegido para ODT, XMLs, logs e backups.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-LogPath</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">string</td>
+                                <td class="py-3.5 px-5 text-slate-400">Auto</td>
+                                <td class="py-3.5 px-5 text-slate-300">Caminho customizado do arquivo de log da execução.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-TargetUser</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">string</td>
+                                <td class="py-3.5 px-5 text-slate-400">Auto em SYSTEM</td>
+                                <td class="py-3.5 px-5 text-slate-300">Usuário ou caminho de perfil alvo para backup e limpeza de <code class="font-mono text-xs text-slate-400">HKCU</code>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="py-3.5 px-5 font-mono text-sky-400 font-medium whitespace-nowrap">-WhatIf</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-300">switch</td>
+                                <td class="py-3.5 px-5 font-mono text-xs text-slate-500">false</td>
+                                <td class="py-3.5 px-5 text-slate-300">Simula todas as etapas sem modificar o sistema.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -529,14 +587,42 @@
             </div>
 
             <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-10">
-                <!-- v2.0.0 -->
+                <!-- v2.1.0 -->
                 <div class="relative pl-8 sm:pl-10">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-[#090d16]"></span>
                     <div class="glass-card rounded-2xl p-6 border border-sky-500/30">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div class="flex items-center gap-3">
-                                <span class="text-xl font-bold text-white font-mono">v2.0.0</span>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Latest &bull; Enterprise Edition</span>
+                                <span class="text-xl font-bold text-white font-mono">v2.1.0</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Latest &bull; Hardening &amp; CI</span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Dezembro 2026</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono text-xs mt-0.5">[OK]</span>
+                                <span>Segurança reforçada: validação Authenticode obrigatória (<code class="font-mono text-xs text-sky-300">Microsoft Corporation</code>), diretório protegido em <code class="font-mono text-xs text-slate-200">%ProgramData%</code>, preservação de <code class="font-mono text-xs text-slate-200">$env:TEMP</code> e escape XML em UTF-8 sem BOM.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono text-xs mt-0.5">[OK]</span>
+                                <span>Suporte a <code class="font-mono text-xs text-sky-300">-WhatIf</code> / <code class="font-mono text-xs text-sky-300">-Confirm</code>, <code class="font-mono text-xs text-sky-300">-Architecture</code> (64/32 bits), <code class="font-mono text-xs text-sky-300">-TargetUser</code> (auto em <code class="font-mono text-xs text-slate-200">SYSTEM</code>), logging persistente (<code class="font-mono text-xs text-sky-300">-LogPath</code>) e exit codes padronizados (<code class="font-mono text-xs text-emerald-300">0</code>–<code class="font-mono text-xs text-emerald-300">4</code>, <code class="font-mono text-xs text-emerald-300">3010</code>).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono text-xs mt-0.5">[OK]</span>
+                                <span>Adicionados wrapper <code class="font-mono text-xs text-slate-200">scripts/m365-odt-helper.bat</code>, <code class="font-mono text-xs text-slate-200">.gitattributes</code>, testes Pester e CI com <code class="font-mono text-xs text-sky-300">PSScriptAnalyzer</code>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- v2.0.0 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-[#090d16]"></span>
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl font-bold text-slate-200 font-mono">v2.0.0</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Enterprise Edition</span>
                             </div>
                             <span class="text-xs font-mono text-slate-400">Dezembro 2026</span>
                         </div>
@@ -555,7 +641,11 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-emerald-400 font-mono text-xs mt-0.5">[OK]</span>
-                                <span>Modo silencioso e parâmetros CLI completos (<code class="font-mono text-xs text-sky-300">-Silent</code>) para Intune, GPO e RMM, além do wrapper <code class="font-mono text-xs text-slate-200">m365-odt-helper.bat</code>.</span>
+                                <span>Modo silencioso e parâmetros CLI completos (<code class="font-mono text-xs text-sky-300">-Silent</code>, <code class="font-mono text-xs text-sky-300">-WhatIf</code>, <code class="font-mono text-xs text-sky-300">-Architecture</code>, <code class="font-mono text-xs text-sky-300">-TargetUser</code>, <code class="font-mono text-xs text-sky-300">-LogPath</code>) para Intune, GPO e RMM, além do wrapper <code class="font-mono text-xs text-slate-200">scripts/m365-odt-helper.bat</code>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono text-xs mt-0.5">[OK]</span>
+                                <span>Segurança reforçada: validação Authenticode (Microsoft Corporation), diretório <code class="font-mono text-xs text-slate-200">ProgramData</code>, preservação de <code class="font-mono text-xs text-slate-200">$env:TEMP</code>, escape XML sem BOM, logging persistente e códigos de saída (<code class="font-mono text-xs text-emerald-300">0</code>–<code class="font-mono text-xs text-emerald-300">4</code>, <code class="font-mono text-xs text-emerald-300">3010</code>).</span>
                             </li>
                         </ul>
                     </div>
@@ -631,8 +721,16 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Clipboard helper compatible with iFrames & all browsers
-        function copyToClipboard(text) {
+        // Clipboard helper using modern Clipboard API with safe fallback
+        async function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                } catch (err) {
+                    // fallback below
+                }
+            }
             const textarea = document.createElement('textarea');
             textarea.value = text;
             textarea.style.position = 'fixed';
@@ -648,7 +746,7 @@
         }
 
         // Hero branch switcher
-        let currentHeroBranch = 'main';
+        let currentHeroBranch = 'v2.1.0';
         function switchHeroBranch(branch) {
             currentHeroBranch = branch;
             const cmdSpan = document.getElementById('hero-cmd-text');
@@ -685,10 +783,12 @@
             const license = document.getElementById('cli-license').value;
             const language = document.getElementById('cli-language').value;
             const channel = document.getElementById('cli-channel').value;
+            const arch = document.getElementById('cli-arch').value;
             const addVisio = document.getElementById('cli-visio').checked;
             const addProject = document.getElementById('cli-project').checked;
             const skipBackup = document.getElementById('cli-skipbackup').checked;
             const silent = document.getElementById('cli-silent').checked;
+            const whatIf = document.getElementById('cli-whatif').checked;
 
             const isRemoveOnly = action === 'Remove';
             const isInstallOnly = action === 'Install';
@@ -697,18 +797,22 @@
             document.getElementById('license-wrapper').classList.toggle('opacity-40', isRemoveOnly);
             document.getElementById('language-wrapper').classList.toggle('opacity-40', isRemoveOnly);
             document.getElementById('channel-wrapper').classList.toggle('opacity-40', isRemoveOnly);
+            document.getElementById('arch-wrapper').classList.toggle('opacity-40', isRemoveOnly);
             document.getElementById('exclude-wrapper').classList.toggle('opacity-40', isRemoveOnly);
             document.getElementById('visio-wrapper').classList.toggle('opacity-40', isRemoveOnly);
             document.getElementById('project-wrapper').classList.toggle('opacity-40', isRemoveOnly);
             document.getElementById('skipbackup-wrapper').classList.toggle('opacity-40', isInstallOnly);
 
-            let parts = ['.\\m365-odt-helper.ps1', `-Action ${action}`];
+            let parts = ['.\\scripts\\m365-odt-helper.ps1', `-Action ${action}`];
 
             if (!isRemoveOnly) {
                 parts.push(`-License ${license}`);
                 parts.push(`-Language ${language}`);
                 if (channel !== 'Current') {
                     parts.push(`-Channel ${channel}`);
+                }
+                if (arch !== '64') {
+                    parts.push(`-Architecture ${arch}`);
                 }
 
                 const excluded = Array.from(document.querySelectorAll('.exclude-app:checked')).map(el => el.value);
@@ -724,6 +828,9 @@
             }
             if (silent) {
                 parts.push('-Silent');
+            }
+            if (whatIf) {
+                parts.push('-WhatIf');
             }
 
             document.getElementById('cli-output').textContent = parts.join(' ');
