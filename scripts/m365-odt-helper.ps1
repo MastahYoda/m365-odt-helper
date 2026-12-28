@@ -43,8 +43,8 @@
 
 [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
 param(
-    [ValidateSet('Install', 'Repair', 'Remove')]
-    [string]$Action,
+    [ValidateSet('', 'Install', 'Repair', 'Remove')]
+    [string]$Action = '',
 
     [ValidateSet('Business', 'Enterprise')]
     [string]$License = 'Business',
