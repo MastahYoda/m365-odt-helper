@@ -38,7 +38,7 @@ Ou dê clique direito em `scripts\m365-odt-helper.bat` → **Executar como admin
 Abra o **PowerShell como Administrador**:
 
 ```powershell
-irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/v2.1.0/scripts/m365-odt-helper.ps1 | iex
+irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/v2.1.1/scripts/m365-odt-helper.ps1 | iex
 ```
 
 *(Para testar a branch `main`, substitua `v2.1.0` por `main`.)*
