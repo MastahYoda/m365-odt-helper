@@ -33,7 +33,7 @@ Scripts em **PowerShell** e **Batch** para instalação limpa, reparo profundo e
 
 Ou dê clique direito em `scripts\m365-odt-helper.bat` → **Executar como administrador** (ele repassa qualquer parâmetro CLI para o `.ps1` e propaga o código de saída).
 
-### Opção 2 — Execução remota com versão fixa (`v2.1.0`)
+### Opção 2 — Execução remota com versão fixa (`v2.1.1`)
 
 Abra o **PowerShell como Administrador**:
 
@@ -41,7 +41,7 @@ Abra o **PowerShell como Administrador**:
 irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/v2.1.1/scripts/m365-odt-helper.ps1 | iex
 ```
 
-*(Para testar a branch `main`, substitua `v2.1.0` por `main`.)*
+*(Para testar a branch `main`, substitua `v2.1.1` por `main`.)*
 
 > 💡 Prefira fixar a **tag de release** em scripts de automação e sempre revisar o código antes de executá-lo via `iex`.
 
