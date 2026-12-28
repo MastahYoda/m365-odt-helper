@@ -133,7 +133,7 @@
                 <!-- Badge -->
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs sm:text-sm font-medium mb-7">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>v2.1.0 &bull; Enterprise Edition &bull; PowerShell &amp; Batch</span>
+                    <span>v2.1.1 &bull; Enterprise Edition &bull; PowerShell &amp; Batch</span>
                 </div>
 
                 <!-- Main Headline -->
@@ -159,9 +159,9 @@
 
                         <!-- Seletor de Versão -->
                         <div class="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-medium">
-                            <button id="toggle-v2" onclick="switchHeroBranch('v2.1.0')"
+                            <button id="toggle-v2" onclick="switchHeroBranch('v2.1.1')"
                                     class="px-3 py-1 rounded-md bg-[#0078D4] text-white transition-all">
-                                v2.1.0 (Recomendada)
+                                v2.1.1 (Recomendada)
                             </button>
                             <button id="toggle-main" onclick="switchHeroBranch('main')"
                                     class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">
@@ -174,7 +174,7 @@
                     <div class="p-4 sm:p-5 bg-[#0b1120] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                         <div class="overflow-x-auto pb-1 sm:pb-0">
                             <code id="hero-command" class="font-mono text-xs sm:text-sm text-sky-300 whitespace-nowrap block">
-                                <span class="text-slate-500 select-none">PS C:\&gt; </span><span id="hero-cmd-text">irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/v2.1.0/scripts/m365-odt-helper.ps1 | iex</span>
+                                <span class="text-slate-500 select-none">PS C:\&gt; </span><span id="hero-cmd-text">irm https://raw.githubusercontent.com/MastahYoda/m365-odt-helper/v2.1.1/scripts/m365-odt-helper.ps1 | iex</span>
                             </code>
                         </div>
                         <button onclick="copyHeroCommand()" id="hero-copy-btn"
@@ -746,7 +746,7 @@
         }
 
         // Hero branch switcher
-        let currentHeroBranch = 'v2.1.0';
+        let currentHeroBranch = 'v2.1.1';
         function switchHeroBranch(branch) {
             currentHeroBranch = branch;
             const cmdSpan = document.getElementById('hero-cmd-text');
